@@ -16,7 +16,7 @@ const app = express()
 
 app.use(express.json())
 
-app.use("/auth", authRoutes)
+app.use("/auth", require("./Routes/authRoutes"))
 
 app.get("/", (req, res)=>{
     res.send("Expense Tracker API is running")

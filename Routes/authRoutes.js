@@ -1,12 +1,15 @@
 const express = require ("express")
 const router = express.Router()
 
-const {registerUser, loginUser} = require("../Controllers/authController")
+const {registerUser, loginUser, getMe} = require("../Controllers/authController")
+const {protect} = require("../Middlewares/authMiddleware")
 
 router.post("/register", registerUser)
 
 router.post("/login", loginUser)
 
+router.get("/me", protect, getMe)
 
-module.exports = router
+
+module.exports = router;
 
