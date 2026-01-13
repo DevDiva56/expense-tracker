@@ -10,6 +10,9 @@ connectDB ()
 //Temp Testing
 // const User = require("./Models/User")
 // console.log("User model loaded", )
+// const Budget = require("./Models/Budget")
+// console.log("Budget model loaded");
+
 
 
 const app = express()
@@ -17,6 +20,9 @@ const app = express()
 app.use(express.json())
 
 app.use("/auth", require("./Routes/authRoutes"))
+
+app.use("/budget", require("./Routes/budgetRoutes"))
+
 
 app.get("/", (req, res)=>{
     res.send("Expense Tracker API is running")
