@@ -11,7 +11,9 @@ connectDB ()
 // const User = require("./Models/User")
 // console.log("User model loaded", )
 // const Budget = require("./Models/Budget")
-// console.log("Budget model loaded");
+// console.log("Budget model loaded")
+// const Expense = require("./Models/Expense")
+// console.log("Expense model loaded")
 
 
 
@@ -22,6 +24,8 @@ app.use(express.json())
 app.use("/auth", require("./Routes/authRoutes"))
 
 app.use("/budget", require("./Routes/budgetRoutes"))
+
+app.use("/expense", require("./Routes/expenseRoutes"))
 
 
 app.get("/", (req, res)=>{
