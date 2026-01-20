@@ -1,24 +1,20 @@
-import {BrowserRouter as Router, Routes, Route} from "react-router-dom"
-import { useState } from 'react'
-import { AuthContext, AuthProvider } from "./context/AuthContext"
-import {Login} from "./pages/Login"
-import {Register} from "./pages/Register"
-
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 function App() {
-
   return (
-    <AuthProvider> 
+    <AuthProvider>
       <Router>
         <Routes>
-            <Route path="/" element={<Navigate to="/login" />} />
-            <Route path="/login" element={<Login />} />
+          <Route path="/" element={<Navigate to="/login" />} />
+          <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
         </Routes>
       </Router>
     </AuthProvider>
-
-  )
+  );
 }
 
-export default App
+export default App;

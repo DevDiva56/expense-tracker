@@ -1,44 +1,38 @@
-import { useState } from "react";
-
-import API from "../utilities/api"
-
+import { useState, useContext } from "react";
+import API from "../utilities/api";
 import { AuthContext } from "../context/AuthContext";
 
-const Register =()=>{
+const Register = () => {
+  const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [message, setMessage] = useState("");
+  const { loginUser } = useContext(AuthContext);
 
-    const[form, setForm] = useState ({name: "", email:"", password:""})
-    const [message, setMessage] =useState("")
-    const {loginUser} = useContext (AuthContext)
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-    const handleChange =(e)=>{
-        setForm({...form, [e.target.name]: e.target.value})
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await API.post("/auth/register", form);
+      loginUser(res.data.user, res.data.token);
+      setMessage("Registration successful!");
+    } catch (error) {
+      setMessage(error.response?.data?.message || "Error registering");
     }
+  };
 
-    const handleSubmit =async (e) =>{
+  return (
+    <div>
+      <h2>Register</h2>
+      {message && <p>{message}</p>}
+      <form onSubmit={handleSubmit}>
+        <input name="name" placeholder="Name" onChange={handleChange} required />
+        <input name="email" placeholder="Email" onChange={handleChange} required />
+        <input name="password" type="password" placeholder="Password" onChange={handleChange} required />
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  );
+};
 
-        e.preventDefault()
-        try{
-            const res = await API.post ("/auth/register", form)
-            loginUser(res.data.user, res.data.token)
-            setMessage ("Registration Successful!")
-        }
-        catch(error){
-             setMessage(err.response?.data?.message || "Error registering")
-        }
-    }
+export default Register;
 
-    return (
-        <div>
-            <h2>Register</h2>
-            {message && <p>{message}</p>}
-            <form onSubmit={handleSubmit}>
-                   <input name="name" placeholder="Name" onChange={handleChange} required />
-                   <input name="email" placeholder="Email" onChange={handleChange} required />
-                   <input name="password" type="password" placeholder="Password" onChange={handleChange} required />
-                   <button type="submit">Register</button>
-            </form>
-        </div>
-    )
-}
-
-export default Register

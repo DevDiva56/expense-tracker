@@ -1,37 +1,26 @@
-import {useState, useContext} from "react"
-import API from "../utilities/api"
-import { AuthContext } from "../context/AuthContext"
+import { useState, useContext } from "react";
+import API from "../utilities/api";
+import { AuthContext } from "../context/AuthContext";
 
-const Login = () =>{
+const Login = () => {
+  const [form, setForm] = useState({ email: "", password: "" });
+  const [message, setMessage] = useState("");
+  const { loginUser } = useContext(AuthContext);
 
-    const [form, setForm] = useState({ email: "", password: "" })
-    const [message, setMessage] = useState("")
-    const{loginUser} = useContext(AuthContext)
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-    const handleChange = (e) =>{
-
-        setForm({...form,[e.target.name]: e.target.value}
-
-        )
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await API.post("/auth/login", form);
+      loginUser(res.data.user, res.data.token);
+      setMessage("Login successful!");
+    } catch (error) {
+      setMessage(error.response?.data?.message || "Error logging in");
     }
+  };
 
-    const handleSubmit = async (e) =>{
-
-        e.preventDefault()
-        try{
-
-            const res  = await API.post ("auth/login", form)
-            loginUser(res.data.user, res.data.token)
-            setMessage ("Login Successful!")
-
-        }
-
-        catch(error){
-            setMessage (err.response?.data?.message || "Error logging in")
-        }
-    }
-
-    return (
+  return (
     <div>
       <h2>Login</h2>
       {message && <p>{message}</p>}
@@ -42,7 +31,6 @@ const Login = () =>{
       </form>
     </div>
   );
+};
 
-}
-
-export default login
+export default Login;
