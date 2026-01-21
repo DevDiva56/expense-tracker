@@ -1,38 +1,46 @@
 import { useState, useContext } from "react";
-import API from "../utilities/api";
+import axios from "axios";
 import { AuthContext } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
-const Register = () => {
-  const [form, setForm] = useState({ name: "", email: "", password: "" });
-  const [message, setMessage] = useState("");
+function Register() {
   const { loginUser } = useContext(AuthContext);
+  const navigate = useNavigate();
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     try {
-      const res = await API.post("/auth/register", form);
+      const res = await axios.post("http://localhost:5000/auth/register", {
+        name,
+        email,
+        password,
+      });
+
+      // Save auth globally
       loginUser(res.data.user, res.data.token);
-      setMessage("Registration successful!");
-    } catch (error) {
-      setMessage(error.response?.data?.message || "Error registering");
+
+      // Redirect to dashboard or wherever
+      navigate("/dashboard");
+    } catch (err) {
+      console.error("REGISTER ERROR:", err);
+      alert(err.response?.data?.message || "Error registering");
     }
   };
 
   return (
-    <div>
-      <h2>Register</h2>
-      {message && <p>{message}</p>}
-      <form onSubmit={handleSubmit}>
-        <input name="name" placeholder="Name" onChange={handleChange} required />
-        <input name="email" placeholder="Email" onChange={handleChange} required />
-        <input name="password" type="password" placeholder="Password" onChange={handleChange} required />
-        <button type="submit">Register</button>
-      </form>
-    </div>
+    <form onSubmit={handleSubmit}>
+      <input placeholder="Name" onChange={(e) => setName(e.target.value)} />
+      <input placeholder="Email" onChange={(e) => setEmail(e.target.value)} />
+      <input type="password" placeholder="Password" onChange={(e) => setPassword(e.target.value)} />
+      <button type="submit">Register</button>
+    </form>
   );
-};
+}
 
 export default Register;
 
