@@ -33,7 +33,7 @@ const Login = () => {
     } catch (error) {
       // Display server error or fallback message
       setMessage(error.response?.data?.message || "Error logging in");
-      console.error("LOGIN ERROR:", error);
+      // console.error("LOGIN ERROR:", error);
     }
   };
 

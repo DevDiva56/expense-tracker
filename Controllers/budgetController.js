@@ -60,27 +60,31 @@ const getAllBudgets = async (req, res) =>{
 
 }
 
+
 const getBudgetByMonth = async (req, res) => {
   try {
     const { month } = req.params;
+    console.log("Month param:", month);
+    console.log("User object:", req.user);
 
     const budget = await Budget.findOne({
       user: req.user._id,
       month,
-    })
+    });
 
     if (!budget) {
       return res.status(404).json({
         message: "Budget not found for this month",
-      })
+      });
     }
 
     res.status(200).json(budget);
   } catch (error) {
-    console.error(error)
-    res.status(500).json({ message: "Server error" })
+    console.error("Error in getBudgetByMonth:", error);
+    res.status(500).json({ message: "Server error" });
   }
-}
+};
+
 
 const updateBudget = async (req, res) => {
   try {

@@ -1,7 +1,5 @@
 const express = require('express');
 const cors = require('cors');
-
-
 const dotenv = require('dotenv');
 const connectDB = require('./Utils/db');
 
@@ -9,18 +7,16 @@ dotenv.config();
 connectDB();
 
 const app = express();
-
-// parse JSON
 app.use(express.json());
-app.use(cors());
 
-app.use(cors({
-  origin: 'http://localhost:5173',
-  methods: ['GET','POST','PUT','DELETE','OPTIONS'],
-  credentials: true
-}));
+const corsOptions = {
+  origin: "http://localhost:5173", // your React dev server
+  credentials: true,
+  methods: ["GET","POST","PUT","DELETE","OPTIONS"],
+  allowedHeaders: ["Content-Type","Authorization"]
+};
 
-
+app.use(cors(corsOptions));
 
 app.use('/auth', require('./Routes/authRoutes'));
 app.use('/budget', require('./Routes/budgetRoutes'));
