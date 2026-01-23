@@ -102,7 +102,7 @@ const updateBudget = async (req, res) => {
       })
     }
 
-    // Update fields if provided
+  
     if (totalAmount !== undefined) {
       budget.totalAmount = totalAmount;
     }
